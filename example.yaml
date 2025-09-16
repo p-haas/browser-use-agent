@@ -1,0 +1,102 @@
+id: <REDACTED_RESOURCE_ID>
+identity:
+  principalId: <REDACTED_PRINCIPAL_ID>
+  tenantId: <REDACTED_TENANT_ID>
+  type: SystemAssigned
+location: West Europe
+name: browseruse-agent
+properties:
+  configuration:
+    activeRevisionsMode: Single
+    dapr: null
+    identitySettings: []
+    ingress:
+      additionalPortMappings: null
+      allowInsecure: false
+      clientCertificateMode: null
+      corsPolicy: null
+      customDomains: null
+      exposedPort: 0
+      external: true
+      fqdn: <REDACTED_FQDN>
+      ipSecurityRestrictions: null
+      stickySessions: null
+      targetPort: 8080
+      targetPortHttpScheme: null
+      traffic:
+      - latestRevision: true
+        weight: 100
+      transport: Auto
+    maxInactiveRevisions: null
+    registries:
+    - identity: system
+      passwordSecretRef: ''
+      server: <ACR_SERVER>
+      username: ''
+    revisionTransitionThreshold: null
+    runtime: null
+    secrets:
+    - name: stgconn
+    service: null
+    targetLabel: ''
+  customDomainVerificationId: <REDACTED_CUSTOM_DOMAIN_VERIFICATION_ID>
+  delegatedIdentities: []
+  environmentId: <REDACTED_ENVIRONMENT_ID>
+  eventStreamEndpoint: <REDACTED_EVENT_STREAM_ENDPOINT>
+  latestReadyRevisionName: <REDACTED_REVISION_NAME>
+  latestRevisionFqdn: <REDACTED_REVISION_FQDN>
+  latestRevisionName: <REDACTED_REVISION_NAME>
+  managedEnvironmentId: <REDACTED_MANAGED_ENVIRONMENT_ID>
+  outboundIpAddresses: []
+  patchingMode: Automatic
+  provisioningState: Succeeded
+  runningStatus: Running
+  template:
+    containers:
+    - env:
+      - name: AZURE_OPENAI_API_KEY
+        value: xxx
+      - name: AZURE_OPENAI_ENDPOINT
+        value: xxx
+      - name: BROWSER_USE_LOGGING_LEVEL
+        value: info
+      - name: BROWSER_USE_CALCULATE_COST
+        value: 'false'
+      - name: IN_DOCKER
+        value: 'true'
+      - name: ANONYMIZED_TELEMETRY
+        value: 'false'
+      image: <IMAGE_REGISTRY>/<IMAGE_NAME>:<TAG>
+      imageType: ContainerImage
+      name: browseruse-agent
+      resources:
+        cpu: 2.0
+        ephemeralStorage: 8Gi
+        memory: 4Gi
+      volumeMounts:
+      - volumeName: browseruse-azure-file
+        mountPath: /config
+    initContainers: null
+    revisionSuffix: ''
+    scale:
+      cooldownPeriod: 300
+      maxReplicas: 1
+      minReplicas: 1
+      pollingInterval: 30
+      rules: null
+    serviceBinds: null
+    terminationGracePeriodSeconds: null
+    volumes:
+    - name: browseruse-azure-file
+      storageName: <STORAGE_NAME>
+      storageType: AzureFile
+  workloadProfileName: Consumption
+resourceGroup: <RESOURCE_GROUP>
+systemData:
+  createdAt: '2025-08-17T16:47:16.8864251'
+  createdBy: <EMAIL>
+  createdByType: User
+  lastModifiedAt: '2025-08-21T21:57:50.5238398'
+  lastModifiedBy: <EMAIL>
+  lastModifiedByType: User
+type: Microsoft.App/containerApps

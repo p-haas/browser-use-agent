@@ -1,0 +1,12 @@
+# Frameworks
+Flask
+
+# Major Libraries
+playwright
+pydantic
+
+# Utilities
+python-dotenv
+
+# Project-Specific / Local
+browser-use==0.5.11

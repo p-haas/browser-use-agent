@@ -1,0 +1,58 @@
+# VCS
+.git
+.gitignore
+.github
+
+# Python artifacts
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.pytest_cache/
+.mypy_cache/
+.pytype/
+.coverage*
+htmlcov/
+
+# Envs
+.venv/
+venv/
+ENV/
+
+# Local configs / secrets
+.env
+.env.*
+*.env
+
+# OS/editor
+.DS_Store
+.vscode/
+.idea/
+
+# Logs and temp
+logs/
+*.log
+*.tmp
+*.swp
+
+# Node (if any)
+node_modules/
+
+# Build context
+*.tar
+*.gz
+*.zip
+
+# Not required for runtime
+CLOUD_RUN_DEPLOY.md
+README.md
+**/tests/**
+**/test/**
+
+# Azure build: exclude GCP-specific and local tooling
+gcp_deployment/
+local/
+.conda/
+.flake8
+browser-use-agent.py
+*.yaml
